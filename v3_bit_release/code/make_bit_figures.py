@@ -213,7 +213,8 @@ def make_fig3(res_2d: list[dict], res_3d: list[dict]) -> None:
     close_box_axes(axes[1])
     axes[1].text(0.5, -0.25, "(b) Compiled C-Arb strip verification time", transform=axes[1].transAxes,
                  ha="center", va="top", fontsize=9.8, fontweight="bold", color=SLATE)
-    save_fig(fig, "Fig3")
+    fig.subplots_adjust(bottom=0.24, top=0.94)
+    save_fig(fig, "Fig3", pad=0.20)
 
 
 def make_fig4(res_2d: list[dict], res_3d: list[dict], res_h2: list[dict]) -> None:
@@ -295,12 +296,13 @@ def make_fig4(res_2d: list[dict], res_3d: list[dict], res_h2: list[dict]) -> Non
     axes[1].tick_params(axis="y", labelsize=10.5)
     axes[1].text(0.5, -0.25, "(b) Mesh-refined $h^{-2}$ elliptic contraction", transform=axes[1].transAxes,
                  ha="center", va="top", fontsize=10.3, fontweight="bold", color=SLATE)
-    save_fig(fig, "Fig4")
+    fig.subplots_adjust(bottom=0.24, top=0.94)
+    save_fig(fig, "Fig4", pad=0.20)
 
 
 def make_fig5(fe_rows: list[dict]) -> None:
     """M8/M16 Poromechanics FE Tangents: Split vs RC Spectral Radius & Effectivity Collapse."""
-    fig, axes = plt.subplots(1, 2, figsize=(7.15, 3.45), gridspec_kw={"wspace": 0.34})
+    fig, axes = plt.subplots(1, 2, figsize=(7.15, 3.72), gridspec_kw={"wspace": 0.34})
 
     m8_u = next(r for r in fe_rows if r["system"] == "M8" and not r["equilibrated"])
     m16_u = next(r for r in fe_rows if r["system"] == "M16" and not r["equilibrated"])
@@ -327,7 +329,7 @@ def make_fig5(fe_rows: list[dict]) -> None:
                    edgecolor="#CBD5E1", fontsize=9.0)
     close_box_axes(axes[0])
     axes[0].tick_params(axis="y", labelsize=10.5)
-    axes[0].text(0.5, -0.26, "(a) FE block contraction breakthrough", transform=axes[0].transAxes,
+    axes[0].text(0.5, -0.23, "(a) FE block contraction breakthrough", transform=axes[0].transAxes,
                  ha="center", va="top", fontsize=9.8, fontweight="bold", color=SLATE)
 
     # Panel (b): M8 & M16 certified effectivities (Global vs PV-RC vs LE-RC!)
@@ -357,9 +359,10 @@ def make_fig5(fe_rows: list[dict]) -> None:
                    edgecolor="#CBD5E1", fontsize=8.8)
     close_box_axes(axes[1])
     axes[1].tick_params(axis="y", labelsize=10.5)
-    axes[1].text(0.5, -0.26, "(b) FE effectivity collapse via LE-RC", transform=axes[1].transAxes,
+    axes[1].text(0.5, -0.23, "(b) FE effectivity collapse via LE-RC", transform=axes[1].transAxes,
                  ha="center", va="top", fontsize=9.8, fontweight="bold", color=SLATE)
-    save_fig(fig, "Fig5", pad=0.20)
+    fig.subplots_adjust(bottom=0.26, top=0.94)
+    save_fig(fig, "Fig5", pad=0.24)
 
 
 def audit_all_pdfs() -> None:
