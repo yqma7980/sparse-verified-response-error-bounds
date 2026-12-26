@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite the versioned Zenodo record."
-title: "Compositional sparse certificates and minimal block envelopes for route-specific perturbation responses: reproducibility artifact"
+title: "Unified C-Arb equilibrated compositional certificates, h^-2 elliptic PDE ladders, and poromechanics FE tangent verification for sparse operator-perturbation responses"
 type: software
-version: 1.1.0
-date-released: 2026-09-03
-doi: 10.5281/zenodo.22258451
+version: 3.0.0
+date-released: 2026-12-26
+doi: 10.5281/zenodo.25652230
 url: "https://github.com/yqma7980/sparse-verified-response-error-bounds"
 repository-code: "https://github.com/yqma7980/sparse-verified-response-error-bounds"
 license: MIT
@@ -22,10 +22,9 @@ authors:
     given-names: Shi
     affiliation: China Coal Research Institute
 keywords:
-  - verified computing
-  - sparse linear algebra
-  - response-error bound
-  - tangent perturbation
-  - minimal block envelope
-  - operation-graph certificate
-  - reproducibility
+  - verified computation
+  - sparse linear systems
+  - a posteriori error bounds
+  - operator perturbation
+  - diagonal equilibration
+  - M-matrix comparison

@@ -1,97 +1,43 @@
-# Compositional sparse certificates and minimal block envelopes
+# Verified Error Bounds for Route-Specific Responses to Sparse Operator Perturbations
 
-This is version 1.1.0 of the non-confidential reproducibility artifact for the
-manuscript:
+Public reproducibility repository (Release **v3.0.0**) accompanying the manuscript:
 
-> Compositional Sparse Certificates and Minimal Block Envelopes for
-> Route-Specific Perturbation Responses
+> **Verified Error Bounds for Route-Specific Responses to Sparse Operator Perturbations**
+> Bing Liang, Yangqi Ma, Weiji Sun, and Shi He
 
-Version 1.1.0 retains the complete version 1.0.0 benchmark, implementation,
-finite-range performance records, figures, environment metadata, and provenance.
-It adds the post-review R2 evidence under `r2_update/`.
+## Overview
 
-## Scientific scope
+This repository provides the unified C-Arb (`python-flint`) outward midpoint-radius ball and exact rational (`fmpq`) verification engine, deterministic adversarial test suite, and benchmark datasets for certifying finite-precision errors in route-specific responses $d_\star = x_{g,\star} - x_\star$ to sparse operator perturbations $(\widehat{A} + \Delta\widehat{A}) x_{g,\star} = b$ versus $\widehat{A} x_\star = b$ without forming $\widehat{A}^{-1}$ or dense $n\times n$ intermediates.
 
-The artifact supports reproducible inspection of sparse response-error
-certificates for two algebraically equivalent response routes. It separates
-certificate availability from effectivity and records explicit inconclusive
-outcomes when a sufficient condition is not established.
+### Highlights in Release v3.0.0 (`v3_bit_release/`)
 
-The release does not claim asymptotic scalability, superiority over a public
-verified sparse solver, universal block availability, nonlinear-solver benefit,
-perturbation safety, or general engineering qualification.
+- **`v3_bit_release/code/arb_verified_engine.py`**: Unified C-Arb (`python-flint 0.9.0`) engine with deterministic power-of-two Ruiz diagonal equilibration, compiled `arb_mat` active-submatrix factor-defect column strips, exact dyadic binary64 subtraction reconstruction, outward rational/ball M-matrix least universal block envelopes, columnwise residual-corrected block actions (`LE-RC`) evaluated in active-column sparse row strips (zero dense $n\times n$ intermediate allocation), and all four fail-closed resource guards (`WALL`, `MEM`, `FILL`, `NNZ`).
+- **`v3_bit_release/code/test_engine_soundness.py`**: Complete 21-test deterministic graph-composition, fail-closed, resource-guard, and adversarial outward-rounding suite (`21/21 PASS`).
+- **`v3_bit_release/code/run_bit_benchmarks.py` & `results/`**:
+  - 9-grid reaction-dominated coupled 2D ($n=128\text{--}4050$, fill up to $9.23\times$) and 3D ($n=432\text{--}2000$, fill up to $17.63\times$) mixed-scale PDE size ladders;
+  - 8-grid mesh-refined $h^{-2}$-scaled coupled 2D ($n=128\text{--}2048$) and 3D ($n=432\text{--}2000$) elliptic PDE benchmarks validating mesh-independent contraction $\rho(\bar{\Gamma}^{\mathrm{rc}}) < 0.038$;
+  - Coupled multiphase poromechanics finite-element tangent operators `M8` ($n=196$) and `M16` ($n=900$) (`v3_bit_release/data/`), achieving $\rho(\bar{\Gamma}^{\mathrm{rc}}) = 0.01505$ and $0.01786$ and response effectivities $7.96$ and $7.68$ (zero enclosure violations across all reference-verified cases).
+- **`v3_bit_release/code/make_bit_figures.py`**: Publication-grade vector figure generator (`Fig1.pdf`--`Fig5.pdf`) with automated PyMuPDF font and glyph auditing.
+- **`v3_bit_release/Online_Resource_1_BIT.pdf`**: Supplementary Information (`Tables S1`--`S8`).
 
-## Contents
+Earlier v1.0.0 / v1.1.0 80-case decoupled algebraic benchmark records remain preserved in the repository root for archival continuity.
 
-- `code/`: version 1.0.0 certificate, benchmark, reference, scalability, and
-  plotting sources.
-- `data/`: the frozen 80-route-case benchmark, sparse-range records, and
-  machine-readable figure and table inputs from version 1.0.0.
-- `r2_update/code/`: the outward least-envelope implementation, fail-closed
-  operation-graph checker, route-selection analysis, and replay utilities.
-- `r2_update/protocol/`: the frozen R2 arithmetic, input, aggregation, and stop
-  rules.
-- `r2_update/results/`: accepted E1-E5 tables, reports, and the complete R2
-  end-to-end replay record.
-- `r2_update/e4_inputs/`: compact public derivatives needed to reproduce the
-  M8/M16 same-one-norm audit. Source and derivative hashes are recorded in
-  `E4_INPUT_PROVENANCE.json`.
-- `MANIFEST_SHA256.csv`: SHA-256, byte size, and relative path for every other
-  file in this version.
+## Quick Reproduction
 
-## R2 result boundary
-
-The R2 replay uses the same 80 archived route cases as version 1.0.0 and creates
-no new benchmark case. The least block envelope was available for all 256
-eligible block nodes, and the final certificate improved in 61 of 80 route
-cases without a reference-error violation. Post-evaluation route selection used
-no truth value or runtime and selected 37 response-equation and three
-direct-difference results across 40 common-target pairs. All 12 deterministic
-operation-graph boundary tests passed. The public-solver comparison remains
-`NO_QUALIFIED_COMMON_BASELINE` rather than substituting a non-equivalent task.
-
-## Reproduction
-
-Install the recorded dependencies with:
-
-```powershell
+```bash
 python -m pip install -r requirements.txt
+python v3_bit_release/code/test_engine_soundness.py
+python v3_bit_release/code/run_bit_benchmarks.py
+python v3_bit_release/code/make_bit_figures.py
 ```
 
-Run the operation-graph boundary tests:
+## Permanent Archival DOIs
 
-```powershell
-python r2_update/code/test_operation_graph_certificate.py
-```
+- **Zenodo Version 3.0.0 DOI**: <https://doi.org/10.5281/zenodo.25652230>
+- **Zenodo Version 1.1.0 DOI (80-case algebraic records)**: <https://doi.org/10.5281/zenodo.22258451>
+- **Zenodo Concept DOI (all versions)**: <https://doi.org/10.5281/zenodo.21906945>
+- **Related M8/M16 FE tangent operand record**: <https://doi.org/10.5281/zenodo.21870862>
 
-Regenerate the E4 same-one-norm audit from the compact public inputs without
-solving a linear system:
+## Confidentiality & License
 
-```powershell
-python r2_update/code/compute_fe_same_norm_audit.py --output-dir e4_replay
-```
-
-The accepted R2 end-to-end replay has SHA-256
-`40C02DEC345DD62C4727D3137C0FC0DC1FF99BD3BFEB30CB059C2C436432A323`.
-See `r2_update/README.md` and the protocol files for the remaining replay inputs
-and result interpretation.
-
-## Public locations
-
-- Version 1.1.0 DOI: <https://doi.org/10.5281/zenodo.22258451>
-- All-versions DOI: <https://doi.org/10.5281/zenodo.21906945>
-- GitHub: <https://github.com/yqma7980/sparse-verified-response-error-bounds>
-- Related Paper 2 source record: <https://doi.org/10.5281/zenodo.21870862>
-
-## Confidentiality boundary
-
-No manuscript, cover letter, reviewer or editor correspondence, author
-photograph, email address, Abaqus executable, UEL source, solver-state history,
-engineering project data, production mesh, material database, or local machine
-path is included. The M8/M16 material consists only of non-confidential archived
-linear-algebra response vectors and compact high-precision derivatives.
-
-## License
-
-Source code is released under the MIT License (`LICENSE-CODE`). Data,
-documentation, and metadata are released under CC BY 4.0 (`LICENSE-DATA`).
+No proprietary solver binaries, Abaqus UEL sources, confidential engineering data, or manuscript correspondence are included. Source code is released under the MIT License (`LICENSE-CODE`); data and documentation are released under CC BY 4.0 (`LICENSE-DATA`).

@@ -1,37 +1,12 @@
-# Release notes
+# Release Notes
 
-## Version 1.1.0 - 2026-09-03
+## Version 3.0.0 - 2026-12-26
 
-This version preserves the complete version 1.0.0 artifact and adds the R2
-verified-composition evidence used by the revised manuscript.
+- Unified all verification, scaling, reference-error, and figure pipelines on compiled C-Arb (`python-flint 0.9.0`) ball and exact rational (`fmpq`) arithmetic (`128/256/512`-bit ladder).
+- Added deterministic power-of-two Ruiz diagonal equilibration and compiled `arb_mat` active-submatrix factor-defect column strips and residual-corrected row strips (zero dense $n\times n$ intermediate allocation).
+- Added columnwise residual-corrected block actions (`LE-RC`), validating mesh-independent contraction on 8-grid $h^{-2}$-refined coupled 2D/3D elliptic PDEs ($\rho(\bar{\Gamma}^{\mathrm{rc}}) < 0.038$) and reducing poromechanics FE tangent (`M8`, `M16`) response effectivities to `7.96` and `7.68`.
+- Expanded deterministic graph, fail-closed, resource-guard, and adversarial outward-rounding suite to `21/21` passing tests and verified 256-bit C-Arb reference errors across all 17/17 coupled 2D/3D PDE grids (`n <= 4050`, zero violations).
 
-Added:
-
-- outward least-envelope evaluation of the small nonnegative block comparison
-  system, with the earlier positive-vector bound retained as a fallback;
-- target-checked, post-evaluation selection between direct-difference and
-  response-equation certificates;
-- fail-closed operation-graph certificate implementation and 12 boundary tests;
-- same-coordinate, same-one-norm M8/M16 error and effectivity records;
-- compact E4 input derivatives with original-source and derivative SHA-256
-  provenance;
-- complete 80-case R2 replay, analysis tables, protocol, and reports.
-
-Unchanged:
-
-- all 80 synthetic benchmark route cases and their truth records;
-- the version 1.0.0 global certificate, sparse-range records, and source
-  operands;
-- the two M8/M16 source operators, which remain attributed to the related
-  Paper 2 archive.
-
-Limitations:
-
-- no qualified public verified sparse solver was available for an equivalent
-  common-run baseline;
-- no new Abaqus run, finite-element solve, or benchmark case was performed;
-- this release contains no manuscript or submission correspondence.
-
-Version DOI: <https://doi.org/10.5281/zenodo.22258451>
-
-All-versions DOI: <https://doi.org/10.5281/zenodo.21906945>
+- **Version 3.0.0 DOI**: <https://doi.org/10.5281/zenodo.25652230>
+- **Version 1.1.0 DOI**: <https://doi.org/10.5281/zenodo.22258451>
+- **Concept DOI (all versions)**: <https://doi.org/10.5281/zenodo.21906945>
